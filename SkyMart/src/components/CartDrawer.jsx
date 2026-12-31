@@ -3,14 +3,14 @@ import { Auth } from '../context/AuthContext';
 import { ShoppingBag, PackageOpen, Trash } from "lucide-react"
 import { useNavigate } from 'react-router';
 import { ProductContext } from '../context/ProductContext';
-import cartAuth from '../hooks/useCart';
+import useAuth from '../hooks/useCart';
 
 const CartDrawer = () => {
  
   const navigate = useNavigate()
   const { cartItem, setCartItem,cartPrice , setCartPrice  } = useContext(ProductContext)
 const {addToCart,
-    cartOpen, setCartOpen , totalPrice , clearCart , decreaseQuantity , increaseQuantity, removeItem} = cartAuth()
+    cartOpen, setCartOpen , totalPrice , clearCart , decreaseQuantity , increaseQuantity, removeItem} = useAuth()
 
   return (
     <>

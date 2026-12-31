@@ -5,22 +5,21 @@ import LoadingState from "../components/Loading";
 import ProductNotFound from "../components/ProductNotFound";
 import {X} from "lucide-react"
 import { Auth } from "../context/AuthContext";
-import cartAuth from "../hooks/useCart";
+import useAuth from "../hooks/useCart";
 import ProductCard from "../components/ProductCard";
 const Shop = () => {
   const [sortBy, setSortBy] = useState("Featured");
   
 
-  const {addToCart,cartOpen, setCartOpen,cartAdded,checkProduct} = cartAuth()
-  const navigate = useNavigate();
+  const {setCartOpen} = useAuth()
+
   const {
     productsData,
-    cartItem,
-    setCartItem,
+   
     search,
     setSearch,
     loading,
-    setLoading,
+    
     selectedCategory,
     setSelectedCategory,
   } = useContext(ProductContext);
@@ -47,7 +46,7 @@ const Shop = () => {
           return Number(b.rating) - Number(a.rating);
 
         case "Lowest-Rated":
-          return a.rating - (b.rating);
+          return Number(a.rating) - (b.rating);
 
         default:
           return 0;
@@ -55,10 +54,7 @@ const Shop = () => {
     });
 
     
-  const categoryData =
-    selectedCategory === "all"
-      ? productsData
-      : productsData.filter((product) => product.category === selectedCategory);
+  
 
 
 
@@ -178,19 +174,20 @@ const Shop = () => {
        
        
 
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                  {loading ? (
           <LoadingState />
         ) :filterProduct.length === 0 ? (
           <ProductNotFound />
-        ) :filterProduct.map((product) => (
+        ) :<div  className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+          {filterProduct.map((product) => (
             <ProductCard
            key={product.id}
           product={product}
           onCartClick={() => setCartOpen(true)}
           />
 ))}
-        </div>
+          </div>}
+        
       </div>
       <Outlet />
     </main>

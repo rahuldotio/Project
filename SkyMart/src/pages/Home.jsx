@@ -5,12 +5,12 @@ import beautyImage from "../assets/image.png";
 import { Auth } from "../context/AuthContext";
 import { useNavigate } from "react-router";
 import Name from "../hooks/name";
-import cartAuth from '../hooks/useCart';
+import useAuth from '../hooks/useCart';
 
 
 const Home = () => {
   const navigate = useNavigate()
-  const {addToCart,cartAdded,checkProduct} = cartAuth()
+  const {addToCart,cartAdded,checkProduct} = useAuth()
   console.log("Home Page");
   const { productsData, setProductsData,selectedCategory, setSelectedCategory,cartPrice,cartItem,setCartItem } = useContext(ProductContext);
    const {loggedInUser} = useContext(Auth);

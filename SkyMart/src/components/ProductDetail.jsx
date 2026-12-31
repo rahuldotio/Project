@@ -11,11 +11,11 @@ import {
   RotateCcw,
   ChevronRight,
 } from "lucide-react";
-import cartAuth from "../hooks/useCart";
+import useAuth from "../hooks/useCart";
 
 const ProductDetail = () => {
    
- const {addToCart,cartAdded,removeItem} = cartAuth()
+ const {addToCart,cartAdded,removeItem} = useAuth()
  const [isLiked , setIsLiked] = useState(false);
    const navigate = useNavigate()
   const { productsData } = useContext(ProductContext);

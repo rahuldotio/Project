@@ -4,8 +4,8 @@ import { Auth } from '../context/AuthContext'
 import { useLocation } from 'react-router'
 import { toast } from 'react-toastify'
 const useCart = () => {
- const {registeredUsers,showPassword, setShowPassword,setRegisteredUsers,loggedInUser,setLoggedInUser,showConfirmPassword, setShowConfirmPassword,} = useContext(Auth)
-   const {productsData,setProductsData,cartItem, setCartItem,search,setSearch,loading,setLoading,selectedCategory,setSelectedCategory,currentPage, setCurrentPage ,cartPrice , setCartPrice,cartOpen, setCartOpen} = useContext(ProductContext)
+
+   const {cartItem, setCartItem,setSelectedCategory, setCartPrice,cartOpen, setCartOpen} = useContext(ProductContext)
 
     // add to cart 
     const addToCart = (product)=>{

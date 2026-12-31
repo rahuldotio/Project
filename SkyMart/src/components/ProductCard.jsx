@@ -19,7 +19,7 @@ const ProductCard = ({product,onCartClick}) => {
     
               <div
                 key={product.id}
-                onClick={() => navigate(`${product.id}`)}
+                onClick={() => navigate(`/main/shop/${product.id}`)}
                 className="overflow-hidden rounded-2xl border border-[#292929] bg-[#151515]"
               >
                 {/* Image */}
