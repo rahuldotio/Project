@@ -10,7 +10,7 @@ import Register from "../pages/Register";
 import { Auth } from "../context/AuthContext";
 import PublicRoute from "./PublicRoute";
 import ProtectedRoute from "./ProtectedRoute";
-import ProductDetail from "../pages/ProductDetail";
+import ProductDetail from "../components/ProductDetail";
 const AppRoutes = () => {
   console.log("App Routes");
 

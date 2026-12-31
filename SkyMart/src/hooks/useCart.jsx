@@ -3,7 +3,7 @@ import { ProductContext } from '../context/ProductContext'
 import { Auth } from '../context/AuthContext'
 import { useLocation } from 'react-router'
 import { toast } from 'react-toastify'
-const cartAuth = () => {
+const useCart = () => {
  const {registeredUsers,showPassword, setShowPassword,setRegisteredUsers,loggedInUser,setLoggedInUser,showConfirmPassword, setShowConfirmPassword,} = useContext(Auth)
    const {productsData,setProductsData,cartItem, setCartItem,search,setSearch,loading,setLoading,selectedCategory,setSelectedCategory,currentPage, setCurrentPage ,cartPrice , setCartPrice,cartOpen, setCartOpen} = useContext(ProductContext)
 
@@ -23,14 +23,7 @@ const cartAuth = () => {
 
     // product scroll
 
- const { pathname } = useLocation()
 
-useEffect(() => {
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  })
-}, [pathname])
 
 const productScroll = () => {
   window.scrollTo({
@@ -101,4 +94,4 @@ useEffect(()=>{
   }
 }
 
-export default cartAuth
+export default useCart

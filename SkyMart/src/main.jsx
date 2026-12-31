@@ -14,7 +14,11 @@ createRoot(document.getElementById('root')).render(
 <AuthProvider>
          <ProductProvider>
             <App/>
-            <ToastContainer/>
+            <ToastContainer  
+            position="top-right"
+          autoClose={1500}
+          theme="dark"
+            />
    </ProductProvider>
 </AuthProvider>
  

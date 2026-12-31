@@ -88,7 +88,7 @@ const Navbar = () => {
     </div>
     {menu && (
         <div className="absolute z-50 top-full left-0 w-full md:hidden flex flex-col gap-4  p-4 bg-[#111111] rounded text-white/60 border-t">
-           <NavLink to={'/'} onClick={()=> setMenu(!menu)}>Home</NavLink>
+           <NavLink to={'/main'} onClick={()=> setMenu(!menu)}>Home</NavLink>
            <NavLink to={"/main/shop"} onClick={()=> setMenu(!menu)}>Shop</NavLink>
            <NavLink to={"/main/about"} onClick={()=> setMenu(!menu)}>About</NavLink>
            <NavLink to={"/"} onClick={handleLogout}><LogOut size={17} className='inline mr-1 text-red-500'/><span className='text-red-500'>Logout</span></NavLink>

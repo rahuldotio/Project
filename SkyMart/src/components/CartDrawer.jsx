@@ -3,7 +3,7 @@ import { Auth } from '../context/AuthContext';
 import { ShoppingBag, PackageOpen, Trash } from "lucide-react"
 import { useNavigate } from 'react-router';
 import { ProductContext } from '../context/ProductContext';
-import cartAuth from '../hooks/cartAuth';
+import cartAuth from '../hooks/useCart';
 
 const CartDrawer = () => {
  

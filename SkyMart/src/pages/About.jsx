@@ -1,6 +1,6 @@
 
 import React, { useContext } from "react";
-import { Auth } from "../context/AuthContext";
+
 
 import {
   Zap,
@@ -12,6 +12,7 @@ import {
   HeartHandshake,
 } from "lucide-react";
 import { useNavigate } from "react-router";
+import { ProductContext } from "../context/ProductContext";
 
 const stats = [
   { icon: Package, value: "20K+", label: "Products" },
@@ -77,7 +78,7 @@ const team = [
 
 const  About =()=> {
   const navigate = useNavigate()
- const {handleBrowserProduct} = useContext(Auth)
+ const {handleBrowserProduct} = useContext(ProductContext)
   return (
     <main className="min-h-screen bg-[#0c0c0c] py-5 px-5  text-white">
 

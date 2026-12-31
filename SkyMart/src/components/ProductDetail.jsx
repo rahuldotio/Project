@@ -11,16 +11,14 @@ import {
   RotateCcw,
   ChevronRight,
 } from "lucide-react";
-import cartAuth from "../hooks/cartAuth";
-import { useEffect } from "react";
+import cartAuth from "../hooks/useCart";
+
 const ProductDetail = () => {
    
- const {addToCart,cartAdded,removeItem,productScroll} = cartAuth()
+ const {addToCart,cartAdded,removeItem} = cartAuth()
  const [isLiked , setIsLiked] = useState(false);
    const navigate = useNavigate()
-   productScroll()
   const { productsData } = useContext(ProductContext);
-
   const { id } = useParams();
 
   const product = productsData.find((item) => item.id === Number(id));
@@ -45,7 +43,7 @@ const ProductDetail = () => {
         <div className="grid lg:grid-cols-2  gap-5">
           <img
             src={product.thumbnail}
-            alt="{product.title}"
+            alt={product.title}
             className="w-full h-[480px] object-contain border bg-white rounded-3xl mt-7"
           />
           <div className=" text-white rounded-3xl px-9 py-5 ">

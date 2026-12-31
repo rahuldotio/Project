@@ -5,7 +5,7 @@ import beautyImage from "../assets/image.png";
 import { Auth } from "../context/AuthContext";
 import { useNavigate } from "react-router";
 import Name from "../hooks/name";
-import cartAuth from '../hooks/cartAuth';
+import cartAuth from '../hooks/useCart';
 
 
 const Home = () => {

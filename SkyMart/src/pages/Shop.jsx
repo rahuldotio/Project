@@ -5,8 +5,8 @@ import LoadingState from "../components/Loading";
 import ProductNotFound from "../components/ProductNotFound";
 import {X} from "lucide-react"
 import { Auth } from "../context/AuthContext";
-import cartAuth from "../hooks/cartAuth";
-
+import cartAuth from "../hooks/useCart";
+import ProductCard from "../components/ProductCard";
 const Shop = () => {
   const [sortBy, setSortBy] = useState("Featured");
   
@@ -40,7 +40,7 @@ const Shop = () => {
         case "Low → High":
           return Number(a.price) - Number(b.price);
 
-        case "Low → High":
+        case "High → Low":
           return Number(b.price) - Number(a.price);
 
         case "Top-Rated":
@@ -156,7 +156,7 @@ const Shop = () => {
              className="inline-flex items-center gap-2 rounded-full  border-2 border-[#454d13]   bg-[#292d16]  px-5  py-1  text-[14px] font-sans leading-tight text-[#caff00]   transition-all duration-200
           hover:bg-[#353c19]
           active:scale-95 " 
-             ><span>clothing</span>
+             ><span>{selectedCategory}</span>
              <span
              className="cursor-pointer"
               onClick={()=>setSelectedCategory("all")}
@@ -175,80 +175,22 @@ const Shop = () => {
               </div>
 
         </div>
+       
+       
 
-        {/* Product Grid */}
-
-        {/* Product Grid */}
-
-        {loading ? (
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+                 {loading ? (
           <LoadingState />
-        ) : filterProduct.length === 0 ? (
+        ) :filterProduct.length === 0 ? (
           <ProductNotFound />
-        ) : (
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 ">
-            {filterProduct.map((product) => (
-              <div
-                key={product.id}
-                onClick={() => navigate(`${product.id}`)}
-                className="overflow-hidden rounded-2xl border border-[#292929] bg-[#151515]"
-              >
-                {/* Image */}
-                <div className="relative flex h-[165px] items-center justify-center bg-black p-4">
-                  <span className="absolute left-2 top-2 rounded-full bg-[#666] px-2.5 py-1 text-[9px] text-white">
-                    {product.category}
-                  </span>
-
-                  <img
-                    src={product.thumbnail}
-                    alt={product.title}
-                    className="h-full w-full object-contain"
-                  />
-                </div>
-
-                {/* Details */}
-                <div className="p-3">
-                  <p className="mb-1 text-[15px] text-[#555]">
-                    {product.category}
-                  </p>
-
-                  <h3 className="mb-2 min-h-[34px] text-[16px] font-medium leading-4 text-gray-200">
-                    {product.title}
-                  </h3>
-
-                  <div className="mb-2 flex items-center gap-1">
-                    <span className="text-[11px] text-[#ffca28]">★★★★★</span>
-                    <span className="text-[15px] text-[#666]">
-                      ({product.reviews.length})
-                    </span>
-                  </div>
-
-                  <div className="mb-2 border-t border-[#393939]" />
-
-                  <div className="flex items-center justify-between gap-1">
-                    <span className="text-[13px] font-bold text-[#c9f900]">
-                      ${product.price}
-                    </span>
-
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation()
-                        checkProduct(product)
-                      
-                       setCartOpen(!cartOpen)
-                       
-                      }}
-                      className="rounded-full ] px-3 py-1.5 text-[10px] font-semibold text-black cursor-pointer"
-                    >
-                      {cartAdded(product.id)? <p className= "rounded-full ] px-3 py-1.5 text-[11px] font-semibold  cursor-pointer bg-black/70 text-green-600 border border-white/20">{'\u2713'}Added</p>  : <p 
-                     
-                      className="bg-[#C8F402] rounded-full ] px-3 py-1.5 text-[10px] font-semibold text-black cursor-pointer">Add</p> }
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        ) :filterProduct.map((product) => (
+            <ProductCard
+           key={product.id}
+          product={product}
+          onCartClick={() => setCartOpen(true)}
+          />
+))}
+        </div>
       </div>
       <Outlet />
     </main>

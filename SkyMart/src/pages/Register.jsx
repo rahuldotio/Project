@@ -133,7 +133,7 @@ const Register = () => {
                 </p>
               )}
             <button className="font-syne bg-[#C8F402] w-full rounded-xl text-black py-2">
-              Sign in
+              Sign Up
             </button>
             <p className=" flex  justify-center gap-2">
               {" "}
@@ -142,7 +142,7 @@ const Register = () => {
                 onClick={() => navigate("/")}
                 className="text-[#C8F402]"
               >
-                Sign Up
+                Sign In
               </button>
             </p>
           </form>
