@@ -63,9 +63,7 @@ const AppRoutes = () => {
         },
       ],
     },
-  ], {
-      basename: "/Project",
-    });
+  ]);
   return <RouterProvider router={router} />;
 };
 
