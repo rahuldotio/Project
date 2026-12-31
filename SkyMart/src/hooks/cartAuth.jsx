@@ -2,9 +2,10 @@ import React, { useContext, useEffect } from 'react'
 import { ProductContext } from '../context/ProductContext'
 import { Auth } from '../context/AuthContext'
 import { useLocation } from 'react-router'
+import { toast } from 'react-toastify'
 const cartAuth = () => {
- const {registeredUsers,showPassword, setShowPassword,setRegisteredUsers,loggedInUser,setLoggedInUser,showConfirmPassword, setShowConfirmPassword,cartOpen, setCartOpen,} = useContext(Auth)
-   const {productsData,setProductsData,cartItem, setCartItem,search,setSearch,loading,setLoading,selectedCategory,setSelectedCategory,currentPage, setCurrentPage ,cartPrice , setCartPrice,} = useContext(ProductContext)
+ const {registeredUsers,showPassword, setShowPassword,setRegisteredUsers,loggedInUser,setLoggedInUser,showConfirmPassword, setShowConfirmPassword,} = useContext(Auth)
+   const {productsData,setProductsData,cartItem, setCartItem,search,setSearch,loading,setLoading,selectedCategory,setSelectedCategory,currentPage, setCurrentPage ,cartPrice , setCartPrice,cartOpen, setCartOpen} = useContext(ProductContext)
 
     // add to cart 
     const addToCart = (product)=>{
@@ -22,17 +23,21 @@ const cartAuth = () => {
 
     // product scroll
 
-    const productScroll = ()=>{
-        
-      const {pathname} = useLocation()
+ const { pathname } = useLocation()
 
-      useEffect(()=>{
-        window.scrollTo({
-          top:0,
-          behavior:"smooth"
-        })
-      },[pathname])
-    }
+useEffect(() => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  })
+}, [pathname])
+
+const productScroll = () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  })
+}
 
 
     // cart added
@@ -67,11 +72,30 @@ const cartAuth = () => {
 
   // totalPrice 
   const totalPrice = cartItem.reduce((total , item)=>{ return total + item.price * item.quantity},0)
-    setCartPrice(totalPrice)
+    
+  //Product Checking and Add 
+ const checkProduct = (product)=>{
+    if(cartAdded(product.id)){
+                    removeItem(product.id);
+                    toast.success("Product Removed From Cart")
+                   }
+                   else{
+                    addToCart(product)
+                    toast.success("Product Added In Cart")
+                   }
+ }
+
+//setCartPrice(totalPrice)
+
+useEffect(()=>{
+  setCartPrice(totalPrice)
+},[totalPrice,setCartPrice])
+
   const handleBrowserProduct = ()=>{
     setSelectedCategory("all")  }
 
   return {
+    checkProduct,
     addToCart,
     cartOpen,productScroll,setCartOpen , cartAdded, totalPrice , clearCart , decreaseQuantity , increaseQuantity, removeItem
   }

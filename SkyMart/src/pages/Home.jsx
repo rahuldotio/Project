@@ -7,9 +7,10 @@ import { useNavigate } from "react-router";
 import Name from "../hooks/name";
 import cartAuth from '../hooks/cartAuth';
 
+
 const Home = () => {
   const navigate = useNavigate()
-  const {addToCart} = cartAuth()
+  const {addToCart,cartAdded,checkProduct} = cartAuth()
   console.log("Home Page");
   const { productsData, setProductsData,selectedCategory, setSelectedCategory,cartPrice,cartItem,setCartItem } = useContext(ProductContext);
    const {loggedInUser} = useContext(Auth);
@@ -326,9 +327,11 @@ const Home = () => {
                 </span>
 
                 <button 
-                onClick={()=> addToCart(product)}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#C8F402]/20 bg-[#C8F402]/10  p-3 text-lime-400 transition-all duration-300 hover:bg-lime-400 hover:text-black hover:scale-105" title="Add to Cart">
-                  <ShoppingBag size={20} />
+                onClick={(e)=>{ e.stopPropagation(), checkProduct(product)}}
+                
+                >
+                  {cartAdded(product.id)? <p className= "rounded-full ] px-3 py-1.5 text-[11px] font-semibold  cursor-pointer bg-black/70 text-green-600 border border-white/20">{'\u2713 '} Remove</p> :
+                  <p  className="bg-[#C8F402] rounded-full ] px-3 py-1.5 text-[10px] font-semibold text-black cursor-pointer">Add</p>}
                 </button>
               </div>
             ))}
@@ -383,8 +386,13 @@ const Home = () => {
                   ${product.price}
                 </span>
 
-                <button className="flex h-11 w-11 items-center justify-center rounded-xl  p-3 border border-[#C8F402]/20 bg-[#C8F402]/10 text-[#C8F402] transition-all duration-300 hover:bg-[#C8F402] hover:text-black hover:scale-105">
-                  <ShoppingBag size={20} />
+                <button 
+                onClick={(e)=>{ e.stopPropagation(), checkProduct(product)}}
+                
+                >
+               
+                  {cartAdded(product.id)? <p className= "rounded-full ] px-3 py-1.5 text-[11px] font-semibold  cursor-pointer bg-black/70 text-[#C8F402] border border-white/20">{'\u2713 '} Remove</p> :
+                  <p  className="bg-[#C8F402] rounded-full ] px-3 py-1.5 text-[10px] font-semibold text-black cursor-pointer">Add</p>}
                 </button>
               </div>
             ))}

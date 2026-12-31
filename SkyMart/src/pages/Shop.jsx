@@ -9,8 +9,9 @@ import cartAuth from "../hooks/cartAuth";
 
 const Shop = () => {
   const [sortBy, setSortBy] = useState("Featured");
+  
 
-  const {addToCart,cartOpen, setCartOpen,cartAdded} = cartAuth()
+  const {addToCart,cartOpen, setCartOpen,cartAdded,checkProduct} = cartAuth()
   const navigate = useNavigate();
   const {
     productsData,
@@ -36,16 +37,16 @@ const Shop = () => {
     })
     .sort((a, b) => {
       switch (sortBy) {
-        case "Price: Low → High":
+        case "Low → High":
           return Number(a.price) - Number(b.price);
 
-        case "Price: Low → High":
+        case "Low → High":
           return Number(b.price) - Number(a.price);
 
-        case "Top Rated":
+        case "Top-Rated":
           return Number(b.rating) - Number(a.rating);
 
-        case "Lowest Rated":
+        case "Lowest-Rated":
           return a.rating - (b.rating);
 
         default:
@@ -58,8 +59,6 @@ const Shop = () => {
     selectedCategory === "all"
       ? productsData
       : productsData.filter((product) => product.category === selectedCategory);
-  console.log("catgroy wise data ", categoryData);
-  console.log(filterProduct);
 
 
 
@@ -76,7 +75,8 @@ const Shop = () => {
         </header>
 
         {/* Search and filters */}
-        <div className="mb-[17px] flex flex-col gap-2 rounded-xl border border-[#858585] bg-[#111] p-3 sm:flex-row">
+       <div className="mb-[17px] rounded-xl border border-[#858585] bg-[#111] p-3">
+        <div className=" flex flex-col gap-2 sm:flex-row">
           <div className="flex flex-1 items-center gap-2 rounded-xl border border-[#303030] bg-[#202020] px-3">
             <span className="text-[#666] text-[40px]">⌕</span>
             <input
@@ -112,17 +112,17 @@ const Shop = () => {
             className="rounded-xl border border-[#303030] bg-[#202020] px-3 py-2 text-[14px] text-white outline-none"
           >
             <option>Featured</option>
-            <option>Price: Low → High</option>
-            <option value="">Price: High → Low</option>
-            <option value="">Top Rated</option>
-            <option value="">Lowest Rated</option>
+            <option>Low → High</option>
+            <option >High → Low</option>
+            <option >Top-Rated</option>
+            <option >Lowest-Rated</option>
           </select>
 
           {(selectedCategory !== "all" || sortBy !== "Featured") && (
             <button
     onClick={() => {
       setSelectedCategory("all");
-      setSortBy("featured");
+      setSortBy("Featured");
       setSearch("");
     }}
     className="
@@ -141,6 +141,39 @@ const Shop = () => {
     <span>Clear</span>
   </button>
           )}
+
+            {/* {selectedCategory.map((category)=>{
+              return(
+                <div>
+                  <p>{category}</p>
+                </div>
+              )
+            })} */}
+            </div>
+            
+            <div className="mt-3 flex flex-wrap gap-3 "> 
+             {selectedCategory !== "all"  && <button
+             className="inline-flex items-center gap-2 rounded-full  border-2 border-[#454d13]   bg-[#292d16]  px-5  py-1  text-[14px] font-sans leading-tight text-[#caff00]   transition-all duration-200
+          hover:bg-[#353c19]
+          active:scale-95 " 
+             ><span>clothing</span>
+             <span
+             className="cursor-pointer"
+              onClick={()=>setSelectedCategory("all")}
+             >×</span></button>}
+            
+             {sortBy !== "Featured" && <button
+             className="inline-flex items-center gap-2 rounded-full  border-2 border-[#454d13]   bg-[#292d16]  px-5  py-1  text-[14px] font-sans leading-tight text-[#caff00]   transition-all duration-200
+          hover:bg-[#353c19]
+          active:scale-95" 
+             ><span>{sortBy}</span> 
+             <span 
+             className="cursor-pointer"
+             onClick={()=>setSortBy("Featured")}
+             >×</span></button>}
+
+              </div>
+
         </div>
 
         {/* Product Grid */}
@@ -199,9 +232,7 @@ const Shop = () => {
                     <button
                       onClick={(e) => {
                         e.stopPropagation()
-                        if(!cartAdded(product.id)){
-                          addToCart(product)
-                        }
+                        checkProduct(product)
                       
                        setCartOpen(!cartOpen)
                        

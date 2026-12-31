@@ -3,9 +3,11 @@ import { Zap,ShoppingCart,LogOut,Menu,X } from 'lucide-react'
 import { NavLink, useNavigate } from 'react-router'
 import { Auth } from '../context/AuthContext';
 import { toast } from 'react-toastify';
+import { ProductContext } from '../context/ProductContext';
 const Navbar = () => {
   const navigate = useNavigate()
-  const {cartOpen ,setCartOpen,loggedInUser, setLoggedInUser} = useContext(Auth)
+  const {loggedInUser, setLoggedInUser} = useContext(Auth)
+ const {cartOpen ,setCartOpen}  = useContext(ProductContext)
   const [menu, setMenu] = useState(false)
   const handleLogout = () => {
   localStorage.removeItem("loggedInUser");
@@ -13,7 +15,6 @@ const Navbar = () => {
   setMenu(false);
   toast.success("Logout Successfully");
 }
-    console.log("Nav bar")
   return (
    
     <div className='sticky top-0 z-50  bg-[#101010]/85 backdrop-blur-md  border-b border-white/10  '>

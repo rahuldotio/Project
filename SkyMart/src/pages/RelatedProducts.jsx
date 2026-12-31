@@ -2,9 +2,12 @@ import React, { useContext } from 'react'
 import { ProductContext } from '../context/ProductContext'
 import { useNavigate, useParams } from 'react-router'
 
+import cartAuth from '../hooks/cartAuth'
+import { toast } from 'react-toastify'
 
 const RelatedProducts = ({currentProduct}) => {
-   const {productsData,setProductsData} =  useContext(ProductContext)
+  const {addToCart,cartAdded,removeItem,checkProduct} = cartAuth()
+   const {productsData,setProductsData,cartOpen , setCartOpen} =  useContext(ProductContext)
    const relatedProducts = productsData.filter((item)=>{
    return ( item.category === currentProduct.category && item.id !== currentProduct.id)
 }).slice(0,5)
@@ -62,11 +65,21 @@ const RelatedProducts = ({currentProduct}) => {
                     ${product.price}
                   </span>
 
-                  <button 
-                  onClick={(e)=> e.stopPropagation()}
-                  className="rounded-full bg-[#c9f900] px-3 py-1.5 text-[10px] font-semibold text-black cursor-pointer">
-                    🛒 Add
-                  </button>
+                    <button
+                      onClick={(e) => {
+                          e.stopPropagation()
+                     
+                        checkProduct(product)
+                       
+                      
+                       
+                      }}
+                      className="rounded-full ] px-3 py-1.5 text-[10px] font-semibold text-black cursor-pointer"
+                    >
+                      {cartAdded(product.id)? <p className= "rounded-full ] px-3 py-1.5 text-[11px] font-semibold  cursor-pointer bg-black/70 text-green-600 border border-white/20">{'\u2713 '} Remove</p>  : <p 
+                     
+                      className="bg-[#C8F402] rounded-full ] px-3 py-1.5 text-[10px] font-semibold text-black cursor-pointer">Add</p> }
+                    </button>
                 </div>
               </div>
             </div>

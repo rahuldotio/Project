@@ -15,12 +15,8 @@ const FakeApi = () => {
 .catch((e)=>{console.log(e)})
 .finally((e)=>setLoading(false))
 },[])
-console.log("Fake Api",productsData)
-    
 
-  return (
-    <div></div>
-  )
+  return 
 }
 
 export default FakeApi
